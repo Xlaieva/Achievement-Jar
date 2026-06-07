@@ -31,7 +31,7 @@ export function NewAchievementModal({ visible, onClose, onCreate }: Props) {
             autoFocus
           />
           <View style={styles.row}>
-            <TouchableOpacity style={styles.cancel} onPress={onClose}><Text style={styles.cancelText}>取消</Text></TouchableOpacity>
+            <TouchableOpacity style={styles.cancel} onPress={() => { setName(''); onClose(); }}><Text style={styles.cancelText}>取消</Text></TouchableOpacity>
             <TouchableOpacity style={styles.confirm} onPress={handleCreate}><Text style={styles.confirmText}>创建</Text></TouchableOpacity>
           </View>
         </View>

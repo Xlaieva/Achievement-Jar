@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   Animated, Dimensions, Easing, Keyboard, KeyboardAvoidingView,
   Modal, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View,
@@ -25,7 +25,7 @@ function pickSoup(history: number[]): { text: string; index: number } {
 }
 
 export function RitualModal({ visible, achievementName, dayCount, recentSoupHistory, onThrow, onClose }: Props) {
-  const { text: soupText } = pickSoup(recentSoupHistory);
+  const { text: soupText } = useMemo(() => pickSoup(recentSoupHistory), [recentSoupHistory]);
   const [inputText, setInputText] = useState('');
   const [animating, setAnimating] = useState(false);
 
@@ -118,7 +118,7 @@ export function RitualModal({ visible, achievementName, dayCount, recentSoupHist
 const styles = StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.5)' },
-  closeArea: { ...StyleSheet.absoluteFillObject },
+  closeArea: { ...StyleSheet.absoluteFillObject, zIndex: 1 },
   noteCard: {
     width: W * 0.85,
     backgroundColor: '#FDF6E3',

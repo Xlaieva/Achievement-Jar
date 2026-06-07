@@ -10,14 +10,15 @@ export function TopNotificationBanner({ achievements }: Props) {
 
   const messages = achievements
     .filter(a => a.totalRituals > 0)
-    .map(a => `恭喜${a.name}第${a.totalRituals}天成功完成${a.name}成就！！！`);
+    .map(a => `恭喜你成功完成【${a.name}】第${a.totalRituals}天！！！`);
 
   useEffect(() => {
     if (messages.length === 0) return;
     const interval = setInterval(() => {
       Animated.sequence([
-        Animated.timing(slideAnim, { toValue: -30, duration: 300, useNativeDriver: true }),
-        Animated.timing(slideAnim, { toValue: 0, duration: 0, useNativeDriver: true }),
+        Animated.timing(slideAnim, { toValue: -30, duration: 250, useNativeDriver: true }),
+        Animated.timing(slideAnim, { toValue: 30, duration: 0, useNativeDriver: true }),
+        Animated.timing(slideAnim, { toValue: 0, duration: 250, useNativeDriver: true }),
       ]).start();
       setMsgIndex(i => (i + 1) % messages.length);
     }, 3000);

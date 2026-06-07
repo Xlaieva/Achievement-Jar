@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, FlatList, Dimensions, ActivityIndicator,
 } from 'react-native';
@@ -20,22 +20,26 @@ export default function MainScreen() {
   const [loading, setLoading] = useState(true);
   const [showNewModal, setShowNewModal] = useState(false);
 
-  async function loadData() {
-    const [achs, cmps, global] = await Promise.all([
-      loadAchievements(),
-      loadCompanions(),
-      loadGlobalState(),
-    ]);
-    if (!global.isOnboarded) {
-      router.replace('/onboarding');
-      return;
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [achs, cmps, global] = await Promise.all([
+        loadAchievements(),
+        loadCompanions(),
+        loadGlobalState(),
+      ]);
+      if (!global.isOnboarded) {
+        router.replace('/onboarding');
+        return;
+      }
+      setAchievements(achs);
+      setCompanions(cmps);
+    } finally {
+      setLoading(false);
     }
-    setAchievements(achs);
-    setCompanions(cmps);
-    setLoading(false);
-  }
+  }, []);
 
-  useFocusEffect(useCallback(() => { loadData(); }, []));
+  useFocusEffect(loadData);
 
   async function handleCreate(name: string) {
     await addAchievement(name);
@@ -51,9 +55,9 @@ export default function MainScreen() {
     );
   }
 
-  const today = todayString();
+  const today = useMemo(() => todayString(), []);
 
-  function renderJar({ item }: { item: AchievementRecord }) {
+  const renderJar = useCallback(({ item }: { item: AchievementRecord }) => {
     const config = CONTAINER_MAP[item.containerType];
     const isFull = item.paperBallCount >= config.capacity;
     const doneToday = item.lastRitualDate === today;
@@ -79,7 +83,7 @@ export default function MainScreen() {
         </View>
       </TouchableOpacity>
     );
-  }
+  }, [today]);
 
   return (
     <View style={styles.container}>
