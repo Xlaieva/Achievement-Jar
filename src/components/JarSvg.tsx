@@ -44,14 +44,15 @@ export function JarSvg({ containerType, ballCount, width, height }: JarSvgProps)
 
   const innerLeft = jarLeft + 8;
   const innerRight = jarRight - 8;
+  const clampedCount = Math.min(ballCount, config.capacity);
   const balls: PaperBallPosition[] = useMemo(
-    () => computePaperBallPositions(ballCount, {
+    () => computePaperBallPositions(clampedCount, {
       jarLeft: innerLeft,
       jarRight: innerRight,
       jarBottom: jarBottom - 8,
       jarTop: jarTop + neckHeight + 5,
     }),
-    [ballCount, innerLeft, innerRight, jarBottom, jarTop, neckHeight]
+    [clampedCount, innerLeft, innerRight, jarBottom, jarTop, neckHeight]
   );
 
   const gradId = `jarGrad_${containerType}`;
@@ -68,21 +69,29 @@ export function JarSvg({ containerType, ballCount, width, height }: JarSvgProps)
 
       <Path d={bodyPath} fill={`url(#${gradId})`} stroke={config.jarSecondaryColor} strokeWidth={2} />
 
-      {balls.map((b, i) => (
-        <React.Fragment key={i}>
-          <Circle cx={b.x} cy={b.y} r={b.radius} fill={b.color} opacity={0.95} />
-          <Line
-            x1={b.x - b.radius * 0.5} y1={b.y - 2}
-            x2={b.x + b.radius * 0.4} y2={b.y + 3}
-            stroke="#C8B89A" strokeWidth={0.8} opacity={0.6}
-          />
-          <Line
-            x1={b.x - b.radius * 0.3} y1={b.y + 4}
-            x2={b.x + b.radius * 0.5} y2={b.y - 1}
-            stroke="#C8B89A" strokeWidth={0.8} opacity={0.6}
-          />
-        </React.Fragment>
-      ))}
+      {balls.map((b, i) => {
+        const rad = (b.wrinkleAngle * Math.PI) / 180;
+        const dx1 = Math.cos(rad) * b.radius * 0.65;
+        const dy1 = Math.sin(rad) * b.radius * 0.65;
+        const rad2 = rad + Math.PI / 3;
+        const dx2 = Math.cos(rad2) * b.radius * 0.5;
+        const dy2 = Math.sin(rad2) * b.radius * 0.5;
+        return (
+          <React.Fragment key={i}>
+            <Circle cx={b.x} cy={b.y} r={b.radius} fill={b.color} opacity={0.95} />
+            <Line
+              x1={b.x - dx1} y1={b.y - dy1}
+              x2={b.x + dx1} y2={b.y + dy1}
+              stroke="#C8B89A" strokeWidth={0.8} opacity={0.6}
+            />
+            <Line
+              x1={b.x - dx2} y1={b.y - dy2}
+              x2={b.x + dx2} y2={b.y + dy2}
+              stroke="#C8B89A" strokeWidth={0.8} opacity={0.6}
+            />
+          </React.Fragment>
+        );
+      })}
 
       <Path d={neckPath} fill={config.jarColor} stroke={config.jarSecondaryColor} strokeWidth={2} />
     </Svg>

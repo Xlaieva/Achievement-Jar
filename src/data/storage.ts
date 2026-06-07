@@ -132,7 +132,8 @@ export async function updateCompanion(updated: Companion): Promise<void> {
 
 // ─── Food Inventory ───────────────────────────────────────────────
 export async function loadFoodInventory(): Promise<FoodInventory> {
-  return (await getJSON<FoodInventory>(KEYS.foodInventory)) ?? { ...EMPTY_INVENTORY };
+  const saved = await getJSON<FoodInventory>(KEYS.foodInventory);
+  return saved ? { ...EMPTY_INVENTORY, ...saved } : { ...EMPTY_INVENTORY };
 }
 
 export async function saveFoodInventory(inv: FoodInventory): Promise<void> {
@@ -141,7 +142,8 @@ export async function saveFoodInventory(inv: FoodInventory): Promise<void> {
 
 // ─── Utility ──────────────────────────────────────────────────────
 export function todayString(): string {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 export async function clearAllData(): Promise<void> {

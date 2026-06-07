@@ -3,6 +3,9 @@ import { PaperBallPosition } from '../types';
 const BALL_COLORS = ['#F5F0E0', '#F5E6C8', '#E8E0D0', '#F0EBD8', '#EDE0C4'];
 const WRINKLE_ANGLES = [15, 30, 45, 60, 75, 90, 120, 150];
 
+// ROW_SPACING_RADIUS drives hex grid geometry; individual ball.radius varies 10–14 for a natural look.
+// The intentional slight overlap/gap between balls enhances the "crumpled paper" aesthetic.
+
 function randomFrom<T>(arr: T[], seed: number): T {
   return arr[Math.floor((seed * 9301 + 49297) % 233280 / 233280 * arr.length)];
 }
@@ -14,6 +17,9 @@ interface JarBounds {
   jarTop: number;
 }
 
+// Returns positions for up to `count` balls. May return fewer if the jar
+// runs out of vertical space — callers should clamp count to container capacity
+// before calling to avoid silent truncation.
 export function computePaperBallPositions(
   count: number,
   bounds: JarBounds
