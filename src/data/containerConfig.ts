@@ -55,7 +55,7 @@ export const CONTAINER_CONFIGS: ContainerConfig[] = [
     capacity: 150,
     jarColor: '#4A148C',
     jarSecondaryColor: '#6A1B9A',
-    unlockRequirement: { fromContainer: 'glass', count: 150 },
+    unlockRequirement: { fromContainer: 'glass', count: 100 },
   },
 ];
 
