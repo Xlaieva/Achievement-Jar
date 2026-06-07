@@ -1,8 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, FlatList, Dimensions, ActivityIndicator,
 } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useNavigation } from 'expo-router';
 import { AchievementRecord, Companion } from '../src/types';
 import { addAchievement, loadAchievements, loadCompanions, loadGlobalState, todayString } from '../src/data/storage';
 import { CONTAINER_MAP } from '../src/data/containerConfig';
@@ -19,6 +19,21 @@ export default function MainScreen() {
   const [companions, setCompanions] = useState<Companion[]>([]);
   const [loading, setLoading] = useState(true);
   const [showNewModal, setShowNewModal] = useState(false);
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    navigation.setOptions({
+      headerShown: true,
+      headerRight: () => (
+        <TouchableOpacity onPress={() => router.push('/settings')} style={{ marginRight: 16 }}>
+          <Text style={{ fontSize: 20 }}>⚙️</Text>
+        </TouchableOpacity>
+      ),
+      headerTitle: '成就罐',
+      headerStyle: { backgroundColor: '#FFF8F0' },
+      headerShadowVisible: false,
+    });
+  }, [navigation]);
 
   const loadData = useCallback(async () => {
     setLoading(true);
