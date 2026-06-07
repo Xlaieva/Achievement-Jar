@@ -9,3 +9,15 @@ export function isMilestone(ritualCount: number): boolean {
   }
   return false;
 }
+
+export function getMilestones(count: number): number[] {
+  const milestones: number[] = [];
+  let next = 3;
+  let gap = 4;
+  while (next <= count + 200) {
+    milestones.push(next);
+    next += gap;
+    gap += 2;
+  }
+  return milestones;
+}
